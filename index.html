@@ -179,3 +179,43 @@
         btnWorld: "Қазақстан және әлем картасымен ($10)"
       },
       en: {
+        heroTitle: "Fulfill Loved Ones' Dreams & Build Your Vision Board",
+        heroSub: "Smart birthday reminders 3 days & 1 day ahead, secret family gift chats, and a live joy-video reaction feed.",
+        heroCta: "Become a Full Mage — $10",
+        heroMore: "How It Works",
+        f1t: "3-Day & 1-Day Smart Reminders",
+        f1d: "Save family and friends' birthdays once — GolVert notifies you ahead of time and opens their wish list instantly.",
+        f2t: "Vision Board & Group Crowdfunding",
+        f2d: "Public and secret wishlists. Friends can reserve gifts or chip in together with zero duplicate presents.",
+        f3t: "Video Greetings & Magic Feed",
+        f3d: "Group celebratory video calls and live reaction videos shared right after unwrapping the gift.",
+        payBadge: "ONE-TIME PAYMENT • LIFETIME ACCESS • NO SUBSCRIPTIONS",
+        payTitle: "Unlock Full GolVert Access (Lifetime Mage)",
+        payDesc: "Unlimited wishes, secret boards, family surprise chats, and full mobile app access forever.",
+        btnRu: "Pay with RU Card / SBP (990 ₽)",
+        btnWorld: "Pay with KZ / Global Card ($10)"
+      }
+    };
+    function setLang(l, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const d = t[l];
+      document.getElementById('hero-title').innerText = d.heroTitle;
+      document.getElementById('hero-sub').innerText = d.heroSub;
+      document.getElementById('hero-cta').innerText = d.heroCta;
+      document.getElementById('hero-more').innerText = d.heroMore;
+      document.getElementById('f1-t').innerText = d.f1t;
+      document.getElementById('f1-d').innerText = d.f1d;
+      document.getElementById('f2-t').innerText = d.f2t;
+      document.getElementById('f2-d').innerText = d.f2d;
+      document.getElementById('f3-t').innerText = d.f3t;
+      document.getElementById('f3-d').innerText = d.f3d;
+      document.getElementById('pay-badge').innerText = d.payBadge;
+      document.getElementById('pay-title').innerText = d.payTitle;
+      document.getElementById('pay-desc').innerText = d.payDesc;
+      document.getElementById('btn-ru').innerText = d.btnRu;
+      document.getElementById('btn-world').innerText = d.btnWorld;
+    }
+  </script>
+</body>
+</html>
