@@ -10,14 +10,24 @@
     * { box-sizing:border-box; margin:0; padding:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; }
     body { background:radial-gradient(circle at top,#2c1352 0%,var(--bg) 65%); color:#fff; line-height:1.55; min-height:100vh; }
     .wrap { max-width:960px; margin:0 auto; padding:20px; }
-    header { display:flex; justify-content:space-between; align-items:center; padding:14px 0; border-bottom:1px solid rgba(245,197,66,.2); }
-    .logo { height:50px; width:auto; display:block; object-fit:contain; }
+    header { display:flex; justify-content:space-between; align-items:center; padding:18px 0; border-bottom:1px solid rgba(245,197,66,.2); }
+    .wordmark {
+      font-size:38px; font-weight:900; letter-spacing:1px; text-decoration:none;
+      background:linear-gradient(180deg, #fff3b8 0%, #f5c542 55%, #b88414 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      filter:drop-shadow(0 3px 12px rgba(245,197,66,.35));
+      display:inline-flex; align-items:baseline;
+    }
+    .wordmark .v-letter {
+      display:inline-block; font-size:44px; font-weight:900; transform:translateY(3px) skewX(-6deg);
+      margin:0 1px; background:linear-gradient(180deg, #fff7cc 0%, #f5c542 60%, #9e6b08 100%);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    }
     .langs { display:flex; gap:6px; }
     .lbtn { background:rgba(255,255,255,.08); border:1px solid rgba(245,197,66,.3); color:#fff; padding:6px 12px; border-radius:20px; cursor:pointer; font-weight:600; font-size:13px; }
     .lbtn.active { background:var(--gold); color:#140924; border-color:var(--gold); }
     .hero { text-align:center; padding:48px 16px 40px; }
-    .hicon { width:132px; height:132px; margin:0 auto 24px; border-radius:28px; display:block; object-fit:cover; border:2px solid rgba(245,197,66,.5); box-shadow:0 14px 40px rgba(230,25,46,.35); }
-    .pill { display:inline-block; margin-bottom:14px; padding:5px 14px; border-radius:20px; background:rgba(245,197,66,.12); border:1px solid rgba(245,197,66,.35); color:var(--light); font-size:13px; font-weight:700; }
+    .hicon { width:136px; height:136px; margin:0 auto 28px; border-radius:28px; display:block; object-fit:cover; border:2px solid rgba(245,197,66,.5); box-shadow:0 14px 40px rgba(230,25,46,.35); }
     h1 { font-size:clamp(30px,5vw,48px); font-weight:800; margin-bottom:16px; color:var(--light); }
     .sub { font-size:18px; color:var(--muted); max-width:660px; margin:0 auto 32px; }
     .btns { display:flex; flex-wrap:wrap; gap:14px; justify-content:center; }
@@ -36,7 +46,7 @@
 <body>
   <div class="wrap">
     <header>
-      <a href="#"><img src="logo.png.png" alt="GolVert" class="logo" /></a>
+      <a href="#" class="wordmark">Gol<span class="v-letter">V</span>ert</a>
       <div class="langs">
         <button class="lbtn active" onclick="sl('ru',this)">RU</button>
         <button class="lbtn" onclick="sl('kz',this)">KZ</button>
@@ -45,7 +55,6 @@
     </header>
     <section class="hero">
       <img src="icon.png.jpg" alt="GolVert" class="hicon" />
-      <div class="pill" id="rt">ᛞ ДАГАЗ • ᚷ ГЕБО • ᛋ СОУЛУ — СИЛА ИСПОЛНЕНИЯ ЖЕЛАНИЙ</div>
       <h1 id="ht">Исполняй мечты близких и создавай свою Карту Желаний</h1>
       <p class="sub" id="hs">Умные напоминания о днях рождения за 3 дня и за 1 день, секретный семейный чат для совместных подарков и живая лента видео-радости.</p>
       <div class="btns">
@@ -56,10 +65,10 @@
     <section class="grid" id="feat">
       <div class="card"><div style="font-size:32px">🔔</div><h3 id="f1t">Напоминания за 3 и 1 день</h3><p id="f1d">Сохраните даты семьи и друзей один раз — GolVert заранее напомнит о празднике и сразу откроет список желаний именинника.</p></div>
       <div class="card"><div style="font-size:32px">✨</div><h3 id="f2t">Доска желаний и складчина</h3><p id="f2d">Публичные и тайные вишлисты. Друзья могут забронировать подарок или скинуться вместе на крупную мечту без дублей.</p></div>
-      <div class="card"><div style="font-size:32px">🎥</div><h3 id="f3t">Видеопоздравления и Лента Магии</h3><p id="f3d">Групповые видеозвонки для поздравлений и публикация живых видео-реакций после вручения подарка в общую ленту.</p></div>
+      <div class="card"><div style="font-size:32px">🎥</div><h3 id="f3t">Видео-радость и Лента Магии</h3><p id="f3d">Секретный семейный чат для обсуждения сюрприза и публикация живых видео-реакций именинника после вручения подарка в общую ленту.</p></div>
     </section>
     <section class="pay" id="buy">
-      <img src="logo.png.png" alt="GolVert" style="height:44px;margin:0 auto 14px;display:block" />
+      <div class="wordmark" style="font-size:32px;margin-bottom:14px">Gol<span class="v-letter" style="font-size:37px">V</span>ert</div><br/>
       <span class="badge" id="pb">РАЗОВЫЙ ПЛАТЁЖ • ДОСТУП НАВСЕГДА • БЕЗ ПОДПИСОК</span>
       <h2 style="margin-top:14px;font-size:28px" id="pt">Полный доступ к GolVert (Lifetime Mage)</h2>
       <div class="price">$10 <span style="font-size:20px;color:#c9bce0">/ 990 ₽ / 5 000 ₸</span></div>
@@ -73,12 +82,13 @@
   </div>
   <script>
     const d={
-      ru:{rt:"ᛞ ДАГАЗ • ᚷ ГЕБО • ᛋ СОУЛУ — СИЛА ИСПОЛНЕНИЯ ЖЕЛАНИЙ",ht:"Исполняй мечты близких и создавай свою Карту Желаний",hs:"Умные напоминания о днях рождения за 3 дня и за 1 день, секретный семейный чат для совместных подарков и живая лента видео-радости.",hc:"Стать Полноценным Магом — $10",hm:"Как это работает",f1t:"Напоминания за 3 и 1 день",f1d:"Сохраните даты семьи и друзей один раз — GolVert заранее напомнит о празднике и сразу откроет список желаний именинника.",f2t:"Доска желаний и складчина",f2d:"Публичные и тайные вишлисты. Друзья могут забронировать подарок или скинуться вместе на крупную мечту без дублей.",f3t:"Видеопоздравления и Лента Магии",f3d:"Групповые видеозвонки для поздравлений и публикация живых видео-реакций после вручения подарка в общую ленту.",pb:"РАЗОВЫЙ ПЛАТЁЖ • ДОСТУП НАВСЕГДА • БЕЗ ПОДПИСОК",pt:"Полный доступ к GolVert (Lifetime Mage)",pd:"Безлимитные желания, секретные доски, семейные чаты и приоритетный доступ к мобильному приложению.",br:"Оплатить картой РФ / СБП (990 ₽)",bw:"Картой Казахстана и мира ($10)"},
-      kz:{rt:"ᛞ ДАГАЗ • ᚷ ГЕБО • ᛋ СОУЛУ — АРМАНДАРДЫ ОРЫНДАУ КҮШІ",ht:"Жақындарыңның арманын орында және өз Тілектер Картаңды жаса",hs:"Туған күнге 3 күн және 1 күн қалғанда ақылды еске салу, бірлескен сыйлықтарға арналған құпия отбасылық чат және қуаныш бейне-лентасы.",hc:"Толық Сиқыршы болу — $10",hm:"Қалай жұмыс істейді",f1t:"3 және 1 күн бұрын еске салу",f1d:"Отбасы мен достардың күндерін бір рет сақтаңыз — GolVert мерекені алдын ала еске салып, тілектер тізімін ашады.",f2t:"Тілектер тақтасы және ортақ сыйлық",f2d:"Ашық және құпия тілектер. Достар сыйлықты брондай алады немесе үлкен арманға бірге қаражат жинай алады.",f3t:"Бейнеқұттықтаулар және Сиқыр лентасы",f3d:"Құттықтауға арналған топтық бейнеқоңыраулар және сыйлық табысталғаннан кейінгі шынайы бейне-әсерлер.",pb:"БІР РЕТТІК ТӨЛЕМ • МӘҢГІЛІК ҚОЛЖЕТІМДІЛІК • ЖАЗЫЛЫМСЫЗ",pt:"GolVert-ке толық қолжетімділік (Lifetime Mage)",pd:"Шексіз тілектер, құпия тақталар, отбасылық чаттар және мобильді қосымшаға толық рұқсат.",br:"РФ картасы / СБП арқылы төлеу (990 ₽)",bw:"Қазақстан және әлем картасымен ($10)"},
-      en:{rt:"ᛞ DAGAZ • ᚷ GEBO • ᛋ SOWILO — POWER OF WISH FULFILLMENT",ht:"Fulfill Loved Ones' Dreams & Build Your Vision Board",hs:"Smart birthday reminders 3 days & 1 day ahead, secret family gift chats, and a live joy-video reaction feed.",hc:"Become a Full Mage — $10",hm:"How It Works",f1t:"3-Day & 1-Day Smart Reminders",f1d:"Save family and friends' birthdays once — GolVert notifies you ahead of time and opens their wish list instantly.",f2t:"Vision Board & Group Crowdfunding",f2d:"Public and secret wishlists. Friends can reserve gifts or chip in together with zero duplicate presents.",f3t:"Video Greetings & Magic Feed",f3d:"Group celebratory video calls and live reaction videos shared right after unwrapping the gift.",pb:"ONE-TIME PAYMENT • LIFETIME ACCESS • NO SUBSCRIPTIONS",pt:"Unlock Full GolVert Access (Lifetime Mage)",pd:"Unlimited wishes, secret boards, family surprise chats, and full mobile app access forever.",br:"Pay with RU Card / SBP (990 ₽)",bw:"Pay with KZ / Global Card ($10)"}
+      ru:{ht:"Исполняй мечты близких и создавай свою Карту Желаний",hs:"Умные напоминания о днях рождения за 3 дня и за 1 день, секретный семейный чат для совместных подарков и живая лента видео-радости.",hc:"Стать Полноценным Магом — $10",hm:"Как это работает",f1t:"Напоминания за 3 и 1 день",f1d:"Сохраните даты семьи и друзей один раз — GolVert заранее напомнит о празднике и сразу откроет список желаний именинника.",f2t:"Доска желаний и складчина",f2d:"Публичные и тайные вишлисты. Друзья могут забронировать подарок или скинуться вместе на крупную мечту без дублей.",f3t:"Видео-радость и Лента Магии",f3d:"Секретный семейный чат для обсуждения сюрприза и публикация живых видео-реакций именинника после вручения подарка в общую ленту.",pb:"РАЗОВЫЙ ПЛАТЁЖ • ДОСТУП НАВСЕГДА • БЕЗ ПОДПИСОК",pt:"Полный доступ к GolVert (Lifetime Mage)",pd:"Безлимитные желания, секретные доски, семейные чаты и приоритетный доступ к мобильному приложению.",br:"Оплатить картой РФ / СБП (990 ₽)",bw:"Картой Казахстана и мира ($10)"},
+      kz:{ht:"Жақындарыңның арманын орында және өз Тілектер Картаңды жаса",hs:"Туған күнге 3 күн және 1 күн қалғанда ақылды еске салу, бірлескен сыйлықтарға арналған құпия отбасылық чат және қуаныш бейне-лентасы.",hc:"Толық Сиқыршы болу — $10",hm:"Қалай жұмыс істейді",f1t:"3 және 1 күн бұрын еске салу",f1d:"Отбасы мен достардың күндерін бір рет сақтаңыз — GolVert мерекені алдын ала еске салып, тілектер тізімін ашады.",f2t:"Тілектер тақтасы және ортақ сыйлық",f2d:"Ашық және құпия тілектер. Достар сыйлықты брондай алады немесе үлкен арманға бірге қаражат жинай алады.",f3t:"Қуаныш бейнесі және Сиқыр лентасы",f3d:"Тосынсыйды талқылауға арналған құпия отбасылық чат және сыйлық табысталғаннан кейінгі шынайы бейне-әсерлер.",pb:"БІР РЕТТІК ТӨЛЕМ • МӘҢГІЛІК ҚОЛЖЕТІМДІЛІК • ЖАЗЫЛЫМСЫЗ",pt:"GolVert-ке толық қолжетімділік (Lifetime Mage)",pd:"Шексіз тілектер, құпия тақталар, отбасылық чаттар және мобильді қосымшаға толық рұқсат.",br:"РФ картасы / СБП арқылы төлеу (990 ₽)",bw:"Қазақстан және әлем картасымен ($10)"},
+      en:{ht:"Fulfill Loved Ones' Dreams & Build Your Vision Board",hs:"Smart birthday reminders 3 days & 1 day ahead, secret family gift chats, and a live joy-video reaction feed.",hc:"Become a Full Mage — $10",hm:"How It Works",f1t:"3-Day & 1-Day Smart Reminders",f1d:"Save family and friends' birthdays once — GolVert notifies you ahead of time and opens their wish list instantly.",f2t:"Vision Board & Group Crowdfunding",f2d:"Public and secret wishlists. Friends can reserve gifts or chip in together with zero duplicate presents.",f3t:"Joy Videos & Magic Feed",f3d:"Secret family surprise chat and live reaction videos shared right after unwrapping the gift.",pb:"ONE-TIME PAYMENT • LIFETIME ACCESS • NO SUBSCRIPTIONS",pt:"Unlock Full GolVert Access (Lifetime Mage)",pd:"Unlimited wishes, secret boards, family surprise chats, and full mobile app access forever.",br:"Pay with RU Card / SBP (990 ₽)",bw:"Pay with KZ / Global Card ($10)"}
     };
     function sl(l,b){document.querySelectorAll('.lbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');for(let k in d[l])document.getElementById(k).innerText=d[l][k];}
   </script>
 </body>
 </html>
+
 
