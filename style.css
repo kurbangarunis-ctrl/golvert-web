@@ -30,12 +30,12 @@ body {
 .cover-top { display: flex; justify-content: space-between; align-items: center; }
 .brand-wrap { display: flex; align-items: center; gap: 12px; }
 .wordmark {
-  font-size: clamp(32px, 6vw, 46px); font-weight: 900; color: var(--gold);
+  font-size: clamp(34px, 6vw, 48px); font-weight: 900; color: var(--gold);
   letter-spacing: 0.5px; text-shadow: 0 3px 16px rgba(245, 197, 66, 0.45);
 }
 .wordmark .v-big { color: var(--gold-light); font-size: 1.15em; font-style: italic; }
 .cover-logo {
-  width: 52px; height: 52px; border-radius: 14px; object-fit: cover;
+  width: 54px; height: 54px; border-radius: 14px; object-fit: cover;
   border: 2px solid var(--gold); box-shadow: 0 0 18px rgba(230, 25, 46, 0.5);
 }
 .lang-box { position: relative; }
@@ -54,27 +54,24 @@ body {
 }
 .lang-item:hover, .lang-item.active { background: var(--gold); color: #120722; }
 
-.cover-center { text-align: center; my: auto; padding: 30px 10px; }
-.cover-box-hero {
-  width: 124px; height: 124px; border-radius: 28px; object-fit: cover; margin: 0 auto 26px; display: block;
-  border: 2.5px solid var(--gold); box-shadow: 0 16px 45px rgba(230, 25, 46, 0.45), 0 0 30px rgba(245, 197, 66, 0.35);
-}
-.cover-line-1 { font-size: clamp(26px, 5vw, 42px); font-weight: 900; color: var(--gold-light); margin-bottom: 14px; }
-.cover-line-2 { font-size: clamp(16px, 3vw, 22px); color: var(--muted); margin-bottom: 16px; }
-.cover-line-3 { font-size: clamp(20px, 4vw, 28px); font-weight: 800; color: #fff; margin-bottom: 12px; }
+.cover-center { text-align: center; margin: auto; padding: 20px 10px; }
+.cover-line-1 { font-size: clamp(32px, 6vw, 52px); font-weight: 900; color: var(--gold-light); margin-bottom: 18px; text-shadow: 0 3px 20px rgba(245, 197, 66, 0.45); }
+.cover-line-2 { font-size: clamp(22px, 4.2vw, 32px); font-weight: 800; color: #ffffff; margin-bottom: 20px; text-shadow: 0 2px 14px rgba(255, 255, 255, 0.25); }
+.cover-line-3 { font-size: clamp(26px, 5vw, 38px); font-weight: 900; color: var(--gold); margin-bottom: 16px; }
 .heart-i { color: var(--crimson); display: inline-block; animation: beat 1.3s infinite; }
-@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.22); } }
-.cover-line-4 { font-size: clamp(22px, 4.5vw, 34px); font-weight: 900; color: var(--gold); letter-spacing: 0.5px; }
+@keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+.cover-line-4 { font-size: clamp(28px, 5.5vw, 42px); font-weight: 900; color: var(--gold-light); letter-spacing: 0.5px; text-shadow: 0 0 22px rgba(245, 197, 66, 0.6); }
 
-.cover-bottom { text-align: center; padding-bottom: 16px; }
+.cover-bottom { text-align: center; padding-bottom: 24px; }
 .btn-start {
   background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 65%, #d99b16 100%);
-  color: #120722; border: 2px solid var(--crimson); font-size: 20px; font-weight: 900;
-  padding: 18px 46px; border-radius: 999px; cursor: pointer;
-  box-shadow: 0 10px 30px rgba(245, 197, 66, 0.45), 0 0 16px rgba(230, 25, 46, 0.5);
+  color: var(--crimson); border: 2.5px solid var(--crimson); font-size: 26px; font-weight: 900;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 18px 54px; border-radius: 999px; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(245, 197, 66, 0.5), 0 0 20px rgba(230, 25, 46, 0.55);
   transition: transform 0.2s;
 }
-.btn-start:hover { transform: scale(1.04); }
+.btn-start:hover { transform: scale(1.05); }
 
 /* РАБОЧАЯ ОБЛАСТЬ ПРИЛОЖЕНИЯ (5 ВКЛАДОК) */
 .app-shell { max-width: 780px; margin: 0 auto; padding: 14px 16px 98px; }
@@ -198,34 +195,4 @@ body {
   z-index: 120; padding: 16px; align-items: center; justify-content: center; overflow-y: auto;
 }
 .modal.open { display: flex; }
-.modal-box {background: var(--card2); border: 2px solid var(--gold); border-radius: 22px;
-  padding: 20px 18px; width: 100%; max-width: 460px; position: relative;
-}
-.modal-close {
-  position: absolute; top: 12px; right: 16px; background: none; border: none;
-  color: #fff; font-size: 22px; cursor: pointer;
-}
-
-/* НИЖНЯЯ НАВИГАЦИЯ (5 ВКЛАДОК, АКТИВНАЯ — ОРАНЖЕВАЯ) */
-.bottom-nav {
-  position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13, 5, 26, 0.98);
-  border-top: 1.5px solid rgba(245, 197, 66, 0.3); display: flex; justify-content: center; padding: 7px 0 11px; z-index: 80;
-}
-.nav-inner { display: flex; width: 100%; max-width: 780px; justify-content: space-around; }
-.nav-item {
-  background: none; border: none; color: var(--muted); display: flex; flex-direction: column;
-  align-items: center; gap: 3px; font-size: 10px; font-weight: 800; cursor: pointer; flex: 1;
-}
-.nav-item .ico { font-size: 20px; }
-.nav-item.active { color: var(--orange); text-shadow: 0 0 12px rgba(255, 140, 0, 0.6); }
-
-/* ДУХ GOLVERT'A СО СВЕЧОЙ */
-.spirit-orb {
-  position: fixed; right: 16px; bottom: 82px; z-index: 95; width: 72px; height: 72px;
-  border-radius: 50%; cursor: pointer; opacity: 0.45; border: 2px solid rgba(245, 197, 66, 0.6);
-  overflow: hidden; transition: 0.35s; animation: floatSpirit 3.5s ease-in-out infinite;
-  box-shadow: 0 0 16px rgba(255, 185, 60, 0.6);
-}
-.spirit-orb:hover, .spirit-orb.awake { opacity: 1; transform: scale(1.1); border-color: var(--gold); box-shadow: 0 0 28px rgba(255, 200, 70, 0.95); }
-.spirit-orb img { width: 100%; height: 100%; object-fit: cover; }
-@keyframes floatSpirit { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+.modal-box {
