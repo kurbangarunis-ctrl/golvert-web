@@ -193,4 +193,139 @@ function daysTo(ds) {
   n.setHours(0, 0, 0, 0);
   var p = ds.split("-");
   var nx = new Date(n.getFullYear(), Number(p.at(1)) - 1, Number(p.at(2)));
-  if (nx < n) nx.setFullYear(n.getFullYear() + 1);
+  if (nx < n) nx.setFullYear(n.getFullYear() + 1);return Math.round((nx - n) / 86400000);
+}
+
+function renderRadar() {
+  var list = people.filter(function(p) { return radarFilter === "all" || p.grp === radarFilter || p.grp === "clan"; });
+  list.sort(function(a, b) { return daysTo(a.date) - daysTo(b.date); });
+  var html = "";
+  for (var i = 0; i < list.length; i++) {
+    var p = list.at(i);
+    var left = daysTo(p.date);
+    var cls = "dot-green";
+    var msg = "Через " + left + " дн. (зелёный 40–9 дн.)";
+    if (left <= 3) {
+      cls = left === 0 ? "dot-red blink" : "dot-red";
+      msg = left === 0 ? "🎉 СЕГОДНЯ ДР! Выбери подарок!" : "🔥 Осталось " + left + " дн. — подготовь подарок!";
+    } else if (left <= 9) {
+      cls = "dot-yellow";
+      msg = "🟡 Осталось " + left + " дн. (жёлтый 9–3 дн.)";
+    }
+    html += "<div class='radar-row' onclick='switchTab(\"acc\")'><div class='dot " + cls + "'></div><div><div style='font-weight:800;font-size:13px'>" + p.name + " • " + p.date + " • " + p.time + "</div><div style='font-size:11px;color:var(--light)'>" + msg + " — 🎁 " + p.wish + "</div></div></div>";
+  }
+  document.getElementById("radar-list").innerHTML = html;
+}
+
+function selectKid(n) { branchKid = n; renderTree(); }
+
+function renderTree() {
+  var son = branchKid === 12 ? "Абдулла (12-й сын)" : "Рафкат (" + branchKid + "-й сын) и жена Ася";
+  var kidList = new Array(1, 2, 3, 4, 5, 6, 7, 8, 9, 12);
+  var nums = "";
+  for (var i = 0; i < kidList.length; i++) {
+    var n = kidList.at(i);
+    nums += "<span class='kid-num " + (n === branchKid ? "active" : "") + "' onclick='selectKid(" + n + ")'>" + n + "</span>";
+  }
+  document.getElementById("tree-canvas").innerHTML =
+    "<div class='gen-level'><div class='gen-label'>1. Пращуры</div><div class='couple-row'><div class='person-node'>Прабабушка Бибифакия<br/><small>Женская линия</small></div><div class='person-node'><div class='kids-bar'>" + nums + "</div>Прадед Хабибрахман<br/><small>Мужская линия</small></div></div></div>" +
+    "<div class='gen-level'><div class='gen-label'>2. Деды и Бабушки</div><div class='couple-row'><div class='person-node'>Бабушка Марзия</div><div class='person-node'>" + son + "</div></div></div>" +
+    "<div class='gen-level'><div class='gen-label'>3. Родители</div><div class='couple-row'><div class='person-node'>Мама Назиля</div><div class='person-node'>Отец Равиль</div></div></div>" +
+    "<div class='gen-level'><div class='gen-label'>4. Владелец аккаунта</div><div class='couple-row'><div class='person-node'>Супруга</div><div class='person-node' style='border-color:var(--org)'>👑 Я (Владелец)</div></div></div>" +
+    "<div class='gen-level'><div class='gen-label'>5. Потомки (Дети и Внуки)</div><div class='couple-row'><div class='person-node'>Дочери: Ксения, Камилла, Рита</div><div class='person-node'>Внуки: Марсель, Эвелина, Амели</div></div></div>";
+}
+
+function setRadarFilter(f) {
+  radarFilter = f;
+  document.getElementById("f-all").classList.toggle("active", f === "all");
+  document.getElementById("f-fr").classList.toggle("active", f === "friends");
+  document.getElementById("f-co").classList.toggle("active", f === "colleagues");
+  renderRadar();
+}
+
+function promptAddPerson() {
+  var n = prompt("Имя и чин (например: Ксения дочь или Вася друг):");
+  if (!n || !n.trim()) return;
+  var d = prompt("Дата рождения в формате ГГГГ-ММ-ДД:", getFutureDate(3));
+  if (!d) return;
+  var g = prompt("Группа: clan (Род), friends (Друзья) или colleagues (Коллеги):", "clan");
+  var w = prompt("Главная мечта именинника:", "Сюрприз от близких");
+  people.push({ id: Date.now(), grp: g || "clan", name: n.trim(), date: d.trim(), time: "12:00", wish: w || "Сюрприз" });
+  renderRadar();
+}
+
+function renderChat() {
+  var html = "";
+  for (var i = 0; i < msgs.length; i++) {
+    var m = msgs.at(i);
+    html += "<div class='contact-row'><div style='font-size:24px'>🎞</div><div><b>" + m.who + "</b><br/><small style='color:var(--mut)'>" + m.txt + "</small></div>" + (m.cnt ? "<span class='unread-badge'>" + m.cnt + "</span>" : "") + "</div>";
+  }
+  document.getElementById("chat-contacts").innerHTML = html;
+}
+
+function setChatRoom(t, b) {
+  var tabs = document.querySelectorAll("#tab-chat .ctab");
+  for (var i = 0; i < tabs.length; i++) tabs.at(i).classList.remove("active");
+  b.classList.add("active");
+  document.getElementById("room-name").innerText = t;
+}
+
+function createSecretChat() {
+  var w = prompt("Кого заблокировать в Секретном чате навсегда (имя именинника)?", "Ксения дочь");
+  if (w) {
+    document.getElementById("room-name").innerHTML = "🔒 СЕКРЕТНЫЙ ЧАТ («" + w + "» ЗАБЛОКИРОВАН НАВСЕГДА)";
+    msgs.unshift({ who: "Система GolVert 🔒", txt: "Именинник «" + w + "» заблокирован в этом чате навсегда!", cnt: 1 });
+    renderChat();
+  }
+}
+
+function sendMsg() {
+  var i = document.getElementById("chat-input");
+  if (!i.value.trim()) return;
+  msgs.push({ who: "Вы", txt: i.value.trim(), cnt: 0 });
+  i.value = "";
+  renderChat();
+}
+
+function renderNews() {
+  var html = "";
+  for (var i = 0; i < news.length; i++) {
+    var n = news.at(i);
+    html += "<div class='card'><h3 style='color:var(--light);font-size:15px;margin-bottom:4px'>" + n.title + "</h3><p style='font-size:13px;color:var(--mut)'>" + n.txt + "</p></div>";
+  }
+  document.getElementById("news-list").innerHTML = html;
+}
+
+function addVideoReview() {
+  var t = prompt("Напишите эмоцию для видео-отзыва:", "Мне подарили мечту! Благодарю свой Род!");
+  if (t) { news.unshift({ title: "🎥 ВИДЕО ОТЗЫВ: «МНЕ ПОДАРИЛИ МЕЧТУ!»", txt: t }); renderNews(); }
+}
+
+function renderSearch() {
+  var q = document.getElementById("search-q").value.toLowerCase();
+  var html = "";
+  for (var i = 0; i < people.length; i++) {
+    var p = people.at(i);
+    if (p.name.toLowerCase().indexOf(q) !== -1 || p.wish.toLowerCase().indexOf(q) !== -1) {
+      html += "<div class='card' style='display:flex;justify-content:space-between;align-items:center'><div><b>" + p.name + "</b><br/><small style='color:var(--gold)'>🎁 " + p.wish + "</small></div><button class='btn-gold' style='font-size:11px' onclick='switchTab(\"acc\")'>Карта желаний</button></div>";
+    }
+  }
+  document.getElementById("search-list").innerHTML = html;
+}
+
+function talkToSpirit() {
+  document.getElementById("spirit-orb").classList.add("awake");
+  var q = prompt("🕯 Дух GolVert’a рядом! Свеча горит. Задай вопрос о подарках, датах Рода или Секретном чате:");
+  if (q && q.trim()) {
+    alert("🕯 Дух GolVert’a отвечает:\n\n«Загляни в Древо Рода — там Светофор подскажет ближайший день рождения, а в Секретном чате вы сможете организовать сюрприз без участия именинника!»");
+  }
+  document.getElementById("spirit-orb").classList.remove("awake");
+}
+
+renderMage();
+renderWishes();
+renderRadar();
+renderTree();
+renderChat();
+renderNews();
+renderSearch();
