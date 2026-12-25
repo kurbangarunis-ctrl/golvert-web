@@ -1,5 +1,3 @@
-
-```html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -11,6 +9,10 @@
 </head>
 <body>
 
+  <!-- СНЕЖИНКИ НА ПЕРВОМ ЭКРАНЕ (ЗА ТЕКСТОМ) -->
+  <div class="snow-layer" id="snow-layer"></div>
+
+  <!-- ЭКРАН 1: ЛИЦО КОМПАНИИ GOLVERT -->
   <section id="scr-cover" class="cover-screen">
     <div class="cover-top">
       <div class="brand-wrap">
@@ -26,7 +28,7 @@
     <div class="cover-center">
       <div class="cover-line-1" id="c-l1">Все Дни Рождения здесь!</div>
       <div class="cover-line-2" id="c-l2">Больше не нужно гадать, что подарить</div>
-      <div class="cover-line-3" id="c-l3">Маг<span class="heart-i">i</span>я желаний</div>
+      <div class="cover-line-3" id="c-l3">Маг<span class="i-heart-wrap">ı<span class="heart-dot">♥</span></span>я желаний</div>
       <div class="cover-line-4" id="c-l4">Исполни мечту!!!</div>
     </div>
 
@@ -35,86 +37,109 @@
     </div>
   </section>
 
+  <!-- РАБОЧАЯ ЧАСТЬ ПРИЛОЖЕНИЯ (5 ВКЛАДОК) -->
   <main id="app-main" class="app-shell hidden">
 
+    <!-- ЭКРАН 2: АККАУНТ И КАРТА ЖЕЛАНИЙ (ВКЛАДКА 5) -->
     <section id="tab-acc">
-      <div class="top-bar">
-        <div class="sec-title">✨ Аккаунт и Карта Желаний</div>
-        <button class="btn-red-rim" onclick="toggleSecretWishes()">🔒 Тайная карта желаний</button>
-      </div>
-
       <div class="card">
-        <div class="acc-head">
-          <img id="ava-img" src="icon.png.jpg" class="acc-ava" alt="Аватар" />
-          <div style="flex:1">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
-              <button class="mage-btn" id="btn-mage" onclick="openMageConfirm()">СТАТУС МАГ</button>
-              <span class="mage-lvl lvl-0" id="mage-badge">0</span>
+        <div class="acc-grid">
+          <label class="photo-box" title="Загрузить фото или снять на камеру">
+            <img id="ava-img" src="icon.png.jpg" alt="Аватар" />
+            <div class="photo-overlay">📷<br/>ЗАГРУЗИТЬ ФОТО</div>
+            <input type="file" accept="image/*" capture="user" hidden onchange="loadAva(this)" />
+          </label>
+
+          <div class="fields-col">
+            <input class="inp-sm" id="reg-fam" placeholder="1. Фамилия" />
+            <input class="inp-sm" id="reg-nam" placeholder="2. Имя" />
+            <input class="inp-sm" id="reg-pat" placeholder="3. Отчество" />
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px">
+              <input class="inp-sm" id="reg-date" type="date" title="4. Дата рождения" />
+              <input class="inp-sm" id="reg-time" type="time" title="4. Время рождения" />
             </div>
-            <label class="btn-out" style="display:inline-block">📷 Загрузить фото<input type="file" accept="image/*" hidden onchange="loadAva(this)" /></label>
+            <input class="inp-sm" id="reg-city" placeholder="5. Страна и город рождения" />
+            <input class="inp-sm" id="reg-chin" placeholder="6. Чин (только если есть дети/внуки)" />
+            <div class="destream-row">
+              <input class="inp-sm" id="reg-destream" placeholder="7. Ссылка доната Destream" />
+              <a id="destream-btn" href="https://destream.net" target="_blank" class="btn-gold" style="padding:5px 8px;font-size:11px;text-decoration:none;display:flex;align-items:center">Destream</a>
+            </div>
+          </div>
+
+          <div class="mage-col">
+            <button class="mage-vert-btn" id="btn-mage" onclick="openMageConfirm()">СТАТУС МАГ</button>
+            <div class="lvl-pillar lvl-0" id="mage-badge">0</div>
           </div>
         </div>
-        <button class="btn-green-rim" onclick="switchTab('chat')">💬 Написать личное сообщение</button>
 
-        <div style="margin-top:12px">
-          <input class="inp" id="reg-fam" placeholder="1. Фамилия" />
-          <input class="inp" id="reg-nam" placeholder="2. Имя" />
-          <input class="inp" id="reg-pat" placeholder="3. Отчество" />
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
-            <input class="inp" id="reg-date" type="date" title="4. Дата рождения" />
-            <input class="inp" id="reg-time" type="time" title="4. Время рождения" />
-          </div>
-          <input class="inp" id="reg-city" placeholder="5. Страна и город рождения" />
-          <input class="inp" id="reg-chin" placeholder="6. Чин (только если есть дети/внуки: Отец Ксении, Дед Марселя...)" />
-          <input class="inp" id="reg-card" placeholder="7. Ссылка на банковскую карту для переводов на подарки" />
-          <button class="btn-signup" onclick="saveAccount()">SIGN UP — Завершить регистрацию в GolVert</button>
+        <div class="acc-actions-row">
+          <button class="btn-green-rim" style="padding:8px 6px;font-size:11px" onclick="sendDirectMsg()">💬 Написать в личку</button>
+          <button class="btn-signup" onclick="saveAccount()">ЗАВЕРШИТЬ РЕГИСТРАЦИЮ</button>
         </div>
       </div>
 
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-          <h3 style="color:var(--gold-light);font-size:18px" id="wishes-title">Моя Карта Желаний!!!</h3>
-          <button class="btn-gold" onclick="promptAddWish()">+ Добавить желание</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="btn-red-rim" onclick="toggleSecretWishes()">🔒 ТАЙНАЯ КАРТА ЖЕЛАНИЙ</button>
+          <h3 style="color:var(--light);font-size:18px;font-weight:900" id="wishes-title">МОЯ КАРТА ЖЕЛАНИЙ</h3>
         </div>
+        <button class="btn-gold" style="width:100%;margin-bottom:10px" onclick="promptAddWish()">+ ДОБАВИТЬ ЖЕЛАНИЕ</button>
         <div id="wishes-list"></div>
       </div>
     </section>
 
+    <!-- ЭКРАН 3: ДРЕВО РОДА И ГОРИЗОНТ СОБЫТИЙ (ВКЛАДКА 4) -->
     <section id="tab-tree" class="hidden">
-      <div class="top-bar">
-        <div class="sec-title">🌳 ДРЕВО РОДА</div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <button class="ctab active" id="f-all" onclick="setRadarFilter('all')">Род + Все</button>
-          <button class="ctab" id="f-fr" onclick="setRadarFilter('friends')">Друзья</button>
-          <button class="ctab" id="f-co" onclick="setRadarFilter('colleagues')">Коллеги</button>
+      <div class="tree-header">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="42" height="42" viewBox="0 0 64 64" fill="none">
+            <path d="M32 54V34M32 54C26 54 20 58 16 61M32 54C38 54 44 58 48 61M32 42C24 40 20 35 18 31M32 39C40 37 44 33 46 29" stroke="#c88a36" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="32" cy="20" r="14" fill="#2ecc71"/>
+            <circle cx="21" cy="25" r="10" fill="#27ae60"/>
+            <circle cx="43" cy="25" r="10" fill="#27ae60"/>
+            <circle cx="32" cy="14" r="10" fill="#52e38c"/>
+          </svg>
+          <div class="slavic-title">ДРЕВО РОДА</div>
+        </div>
+        <div style="display:flex;gap:4px">
+          <button class="ctab active" id="f-all" onclick="setRadarFilter('all')">РОД</button>
+          <button class="ctab" id="f-fr" onclick="setRadarFilter('friends')">ДРУЗЬЯ</button>
+          <button class="ctab" id="f-co" onclick="setRadarFilter('colleagues')">КОЛЛЕГИ</button>
         </div>
       </div>
 
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <span style="font-size:12px;font-weight:800;color:var(--gold)">🚦 ПОЗДРАВЬ И ПОДГОТОВЬ ПОДАРОК (40–9–3–1 ДН.)</span>
-          <button class="btn-gold" style="padding:5px 10px;font-size:11px" onclick="promptAddPerson()">+ Добавить</button>
+      <!-- ГОРИЗОНТ СОБЫТИЙ (ФОН ЧЁРНАЯ ДЫРА ИНТЕРСТЕЛЛАР) -->
+      <div class="horizon-box">
+        <div class="horizon-ring"></div>
+        <div style="position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-size:12px;font-weight:900;color:var(--light);letter-spacing:1px">🌌 ГОРИЗОНТ СОБЫТИЙ</span>
+          <button class="btn-gold" style="padding:5px 9px;font-size:11px" onclick="promptAddPerson()">+ Добавить дату</button>
         </div>
         <div id="radar-list"></div>
       </div>
 
+      <!-- ИНТЕРАКТИВНОЕ ДРЕВО РОДА -->
       <div class="card">
-        <div style="font-size:12px;color:var(--muted);text-align:center">Схема Рода снизу вверх (Пращуры → Потомки). Нажмите цифру ребёнка для перехода в его ветвь:</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+          <button class="ctab" id="btn-scope" onclick="toggleTreeScope()">👪 Свернуть до ближней семьи</button>
+          <button class="btn-gold" style="padding:6px 10px;font-size:11px" onclick="claimInTree()">🔗 Найти себя в Древе</button>
+        </div>
         <div class="tree-canvas" id="tree-canvas"></div>
       </div>
     </section>
 
+    <!-- ЭКРАН 4: ЧАТ СООБЩЕСТВА И СЕКРЕТНЫЙ ЧАТ (ВКЛАДКА 2) -->
     <section id="tab-chat" class="hidden">
       <div class="chat-tabs">
-        <button class="ctab active" onclick="setChatRoom('ОБЩИЙ (Повышай Статус Мага)',this)">ОБЩИЙ</button>
-        <button class="ctab" onclick="setChatRoom('РОДОВОЙ ЧАТ КЛАНА',this)">РОДОВОЙ</button>
-        <button class="ctab" onclick="setChatRoom('ЧАТ ДРУЗЕЙ',this)">ДРУЗЬЯ</button>
-        <button class="ctab" onclick="setChatRoom('ЧАТ КОЛЛЕГ',this)">КОЛЛЕГИ</button>
+        <button class="ctab active" onclick="setChatRoom('general',this)">ОБЩИЙ</button>
+        <button class="ctab" onclick="setChatRoom('clan',this)">РОДОВОЙ</button>
+        <button class="ctab" onclick="setChatRoom('friends',this)">ДРУЗЬЯ</button>
+        <button class="ctab" onclick="setChatRoom('colleagues',this)">КОЛЛЕГИ</button>
       </div>
       <div style="text-align:right;margin-bottom:8px">
         <button class="btn-red-rim" onclick="createSecretChat()">🕵️ СЕКРЕТНЫЙ ЧАТ БЕЗ ИМЕНИННИКА</button>
       </div>
-      <h3 style="color:var(--gold-light);font-size:15px;margin-bottom:6px" id="room-name">ОБЩИЙ (Повышай Статус Мага)</h3>
+      <h3 style="color:var(--light);font-size:15px;margin-bottom:6px" id="room-name">ОБЩИЙ ЧАТ СООБЩЕСТВА</h3>
       <div class="filmstrip" id="chat-contacts"></div>
       <div style="display:flex;gap:6px">
         <input class="inp" id="chat-input" placeholder="Написать сообщение..." style="margin:0" />
@@ -122,23 +147,28 @@
       </div>
     </section>
 
+    <!-- ЭКРАН 5: ЛЕНТА НОВОСТЕЙ / ВИДЕО ОТЗЫВ (ВКЛАДКА 3) -->
     <section id="tab-news" class="hidden">
       <div style="text-align:center;margin-bottom:10px">
-        <h2 style="font-size:23px;color:var(--gold-light)">Лента Новостей <span style="color:var(--crimson)">GolVert</span></h2>
-        <div style="font-size:12px;color:var(--gold);font-weight:800">🎬 ВИДЕО ОТЗЫВ И СОБЫТИЯ МАГОВ</div>
-        <button class="btn-gold" style="margin-top:8px" onclick="addVideoReview()">🎥 Опубликовать «Мне подарили мечту!»</button>
+        <h2 style="font-size:23px;color:var(--light)">Лента Новостей <span style="color:var(--red)">GolVert</span></h2>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+          <label class="btn-gold" style="cursor:pointer">🎥 Записать с камеры<input type="file" accept="video/*" capture="user" hidden onchange="uploadVideoFile(this)" /></label>
+          <label class="btn-red-rim" style="cursor:pointer">📁 Загрузить видеофайл<input type="file" accept="video/*" hidden onchange="uploadVideoFile(this)" /></label>
+        </div>
       </div>
       <div class="filmstrip" id="news-list"></div>
     </section>
 
+    <!-- ЭКРАН 6: ПОИСК АККАУНТОВ (ВКЛАДКА 1) -->
     <section id="tab-search" class="hidden">
-      <div class="top-bar"><div class="sec-title">🔍 Поиск аккаунтов GolVert</div></div>
+      <h2 style="color:var(--light);margin-bottom:10px">🔍 Поиск людей и Родовых Древ</h2>
       <input class="inp" id="search-q" placeholder="Поиск по имени, фамилии, городу или чину..." oninput="renderSearch()" />
       <div id="search-list"></div>
     </section>
 
   </main>
 
+  <!-- НИЖНЯЯ ПАНЕЛЬ НАВИГАЦИИ (5 ВКЛАДОК) -->
   <nav class="bottom-nav hidden" id="bottom-nav">
     <div class="nav-inner">
       <button class="nav-item" id="nav-search" onclick="switchTab('search')"><span class="ico">🔍</span><span>Поиск</span></button>
@@ -149,7 +179,8 @@
     </div>
   </nav>
 
-  <div class="spirit-orb" id="spirit-orb" onclick="talkToSpirit()" title="Дух GolVert'a">
+  <!-- ПАРЯЩИЙ ДУХ GOLVERT'A БЕЗ ОГРАНИЧИВАЮЩЕГО КОЛЬЦА -->
+  <div class="spirit-orb" id="spirit-orb" onclick="openSpirit()" title="Дух GolVert'a">
     <img src="spirit.jpg.HEIC" onerror="this.src='icon.png.jpg'" alt="Дух GolVert'a" />
   </div>
 
