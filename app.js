@@ -1,7 +1,7 @@
 var BOOSTY_URL = "https://boosty.to" + "/gv.golvert/posts/d272d2a8-23c6-4066-88f2-c3718b7e338e";
 var GUMROAD_URL = "https://golvert." + "https://gumroad.com";
 
-var LANGS = [
+var LANGS = new Array(
   { c: "RU", n: "Русский", l1: "Все Дни Рождения здесь!", l2: "Больше не нужно гадать, что подарить", l3: "Магия желаний", l4: "Исполни мечту!!!", b: "НАЧАТЬ" },
   { c: "KZ", n: "Қазақша", l1: "Барлық Туған Күндер осында!", l2: "Не сыйлаймын деп бас қатырмаңыз", l3: "Тілектер сиқыры", l4: "Арманды орында!!!", b: "БАСТАУ" },
   { c: "EN", n: "English", l1: "ALL Birthdays in one place!", l2: "No need to guess about gifts", l3: "Wish magic", l4: "Make dreams come true!!!", b: "GET STARTED" },
@@ -14,7 +14,7 @@ var LANGS = [
   { c: "HI", n: "हिन्दी", l1: "सभी जन्मदिन यहाँ हैं!", l2: "अब उपहार के बारे में अनुमान न लगाएं", l3: "इच्छाओं का जादू", l4: "सपना पूरा करें!!!", b: "शुरू करें" },
   { c: "JA", n: "日本語", l1: "すべての誕生日がここに！", l2: "プレゼントに迷う必要はありません", l3: "願いの魔法", l4: "夢を叶えよう！！！", b: "始める" },
   { c: "KO", n: "한국어", l1: "모든 생일이 여기에!", l2: "더 이상 선물을 고민하지 마세요", l3: "소원의 마법", l4: "꿈을 이루어주세요!!!", b: "시작하기" }
-];
+);
 
 function mk(tag, cls, txt) {
   var e = document.createElement(tag);
@@ -41,14 +41,14 @@ function initSnow() {
   var box = document.getElementById("snow-layer");
   if (!box) return;
   box.textContent = "";
-  var pos =;
+  var pos = new Array(2, 5, 9, 13, 17, 22, 38, 46, 54, 62, 78, 83, 87, 91, 95, 98);
   for (var i = 0; i < pos.length; i++) {
-    var left = pos[i];
+    var left = pos.at(i);
     var f = mk("span", "flake", "❄");
     f.style.left = left + "%";
     f.style.fontSize = (left > 30 && left < 70 ? 15 : 22) + "px";
     f.style.animationDuration = (7 + (i % 5) * 1.8) + "s";
-    f.style.animationDelay = ((i % 6) * 1.2) + "s";
+    f.style.animationDelay = ((i % 6) * 1.1) + "s";
     box.appendChild(f);
   }
 }
@@ -68,38 +68,40 @@ if (lMenu) {
         lMenu.classList.add("hidden");
       };
       lMenu.appendChild(b);
-    })(LANGS[i]);
+    })(LANGS.at(i));
   }
 }
 
-function toggleLang() { if (lMenu) lMenu.classList.toggle("hidden"); }
+function toggleLang() {
+  if (lMenu) lMenu.classList.toggle("hidden");
+}
 
 var isFullMage = localStorage.getItem("gv_full") === "1";
 var mageLvl = Number(localStorage.getItem("gv_mlvl") || 0);
-var pendingFulfillers = JSON.parse(localStorage.getItem("gv_pend") || "[]");
+var pendingFulfillers = JSON.parse(localStorage.getItem("gv_pend") || "null") || new Array();
 var showSecret = false;
 var radarFilter = "all";
 var extendedTree = false;
 var activeBranchChild = 1;
 var activeChatRoom = "general";
 
-var wishes = JSON.parse(localStorage.getItem("gv_wishes") || "[]");
-var treeNodes = JSON.parse(localStorage.getItem("gv_nodes") || "null") || [
-  { id: "p1", role: "Прадед", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "p2", role: "Прабабушка", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "g1", role: "Дед", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "g2", role: "Бабушка", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "f1", role: "Отец", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "f2", role: "Мать", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "me", role: "Я (Владелец)", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "sp1", role: "Жена 1 / Супруг", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "sib1", role: "Брат / Сестра", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "ch1", role: "Дети (Брак 1)", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" },
-  { id: "gc1", role: "Внуки", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" }
-];
+var wishes = JSON.parse(localStorage.getItem("gv_wishes") || "null") || new Array();
+var treeNodes = JSON.parse(localStorage.getItem("gv_nodes") || "null") || new Array(
+  { id: "p1", role: "Прадед", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "p2", role: "Прабабушка", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "g1", role: "Дед", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "g2", role: "Бабушка", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "f1", role: "Отец", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "f2", role: "Мать", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "me", role: "Я (Владелец)", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "sp1", role: "Жена 1 / Супруг", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "sib1", role: "Брат / Сестра", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "ch1", role: "Дети (Брак 1)", name: "", date: "", time: "", city: "", phone: "", grp: "clan" },
+  { id: "gc1", role: "Внуки", name: "", date: "", time: "", city: "", phone: "", grp: "clan" }
+);
 
-var chatRooms = { general: [], clan: [], friends: [], colleagues: [], secret: [] };
-var newsFeed = JSON.parse(localStorage.getItem("gv_news") || "[]");
+var chatRooms = { general: new Array(), clan: new Array(), friends: new Array(), colleagues: new Array(), secret: new Array() };
+var newsFeed = new Array();
 
 function enterApp() {
   document.getElementById("scr-cover").classList.add("hidden");
@@ -110,9 +112,9 @@ function enterApp() {
 }
 
 function switchTab(t) {
-  var tabs = ["acc", "tree", "chat", "news", "search"];
+  var tabs = new Array("acc", "tree", "chat", "news", "search");
   for (var i = 0; i < tabs.length; i++) {
-    var x = tabs[i];
+    var x = tabs.at(i);
     document.getElementById("tab-" + x).classList.add("hidden");
     document.getElementById("nav-" + x).classList.remove("active");
   }
@@ -191,7 +193,7 @@ function openLiveCamera() {
 }
 
 function loadAva(inp) {
-  if (inp.files && inp.files[0]) {
+  if (inp.files && inp.files.item(0)) {
     var r = new FileReader();
     r.onload = function (e) {
       var img = document.getElementById("ava-img");
@@ -199,7 +201,7 @@ function loadAva(inp) {
       img.classList.remove("hidden");
       document.getElementById("photo-placeholder").classList.add("hidden");
     };
-    r.readAsDataURL(inp.files[0]);
+    r.readAsDataURL(inp.files.item(0));
   }
 }
 
@@ -208,7 +210,7 @@ function openPaywall() {
   box.style.textAlign = "center";
   var h = mk("h3", "", "👑 Полный доступ GolVert (Full Mage)");
   h.style.cssText = "color:var(--light);margin-bottom:8px";
-  var p = mk("p", "", "Бесплатно доступно до 3 желаний. Оформите полный доступ навсегда, чтобы открыть Тайную Карту Желаний и безлимит мечты:");
+  var p = mk("p", "", "Бесплатно доступно до 3 желаний. Оформите полный доступ навсегда, чтобы открыть Тайную Карту Желаний и безлимит:");
   p.style.cssText = "font-size:13px;color:var(--mut);margin-bottom:12px";
 
   var aRu = mk("a", "btn-gold", "Оплатить РФ / СБП — 990 ₽");
@@ -224,7 +226,8 @@ inp.placeholder = "Введите ключ активации после опл�
 var bAct = mk("button", "btn-green-rim", "Активировать полный доступ");
 bAct.style.width = "100%";
 bAct.onclick = function () {
-if (inp.value.trim().toUpperCase() === "MAGE777" || inp.value.trim().toUpperCase() === "GOLVERT2026") {
+var code = inp.value.trim().toUpperCase();
+if (code === "MAGE777" || code === "GOLVERT2026") {
 isFullMage = true;
 localStorage.setItem("gv_full", "1");
 closeModal();
@@ -270,10 +273,10 @@ localStorage.setItem("gv_wishes", JSON.stringify(wishes));
 closeModal();
 renderWishes();
 };
-if (iPic.files && iPic.files[0]) {
+if (iPic.files && iPic.files.item(0)) {
 var r = new FileReader();
 r.onload = function (e) { finishSave(e.target.result); };
-r.readAsDataURL(iPic.files[0]);
+r.readAsDataURL(iPic.files.item(0));
 } else {
 finishSave("");
 }
@@ -332,7 +335,7 @@ right.appendChild(bDel);
 row.appendChild(left);
 row.appendChild(right);
 box.appendChild(row);
-})(wishes[i]);
+})(wishes.at(i));
 }
 }
 function openFulfill(id, num) {
@@ -403,7 +406,7 @@ closeModal();
 };
 row.appendChild(ok);
 box.appendChild(row);
-})(i, pendingFulfillers[i]);
+})(i, pendingFulfillers.at(i));
 }
 }
 function saveAccount() {
@@ -415,7 +418,7 @@ btn.textContent = "Донат ↗";
 }
 var me = treeNodes.find(function (n) { return n.id === "me"; });
 if (me) {
-var full = [document.getElementById("reg-fam").value.trim(), document.getElementById("reg-nam").value.trim()].join(" ").trim();
+var full = (document.getElementById("reg-fam").value.trim() + " " + document.getElementById("reg-nam").value.trim()).trim();
 if (full) me.name = full;
 me.date = document.getElementById("reg-date").value;
 me.time = document.getElementById("reg-time").value;
@@ -435,21 +438,9 @@ if (!ds) return 999;
 var n = new Date();
 n.setHours(0, 0, 0, 0);
 var p = ds.split("-");
-var nx = new Date(n.getFullYear(), Number(p[1]) - 1, Number(p[2]));
+var nx = new Date(n.getFullYear(), Number(p.at(1)) - 1, Number(p.at(2)));
 if (nx < n) nx.setFullYear(n.getFullYear() + 1);
 return Math.round((nx - n) / 86400000);
-}
-function triggerAlarm(msg) {
-if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-try {
-var ctx = new (window.AudioContext || window.webkitAudioContext)();
-var osc = ctx.createOscillator();
-osc.frequency.value = 528;
-osc.connect(ctx.destination);
-osc.start();
-setTimeout(function () { osc.stop(); }, 180);
-} catch (e) {}
-chatRooms.clan.unshift({ who: "🔔 Напоминание GolVert", ava: "icon.png.jpg", txt: msg });
 }
 function renderRadar() {
 var box = document.getElementById("radar-list");
@@ -486,7 +477,7 @@ info.appendChild(top);
 info.appendChild(sub);
 row.appendChild(info);
 box.appendChild(row);
-})(list[i]);
+})(list.at(i));
 }
 }
 function setRadarFilter(f) {
@@ -500,11 +491,13 @@ function openAddCircleMember() {
 var box = openModalBox();
 box.appendChild(mk("h3", "", "+ Добавить в круг общения"));
 var sel = mk("select", "inp");
-[["clan", "🌳 Род"], ["friends", "🤝 Друг"], ["colleagues", "💼 Коллега"]].forEach(function (o) {
-var opt = mk("option", "", o[1]);
-opt.value = o[0];
+var opts = new Array(new Array("clan", "🌳 Род"), new Array("friends", "🤝 Друг"), new Array("colleagues", "💼 Коллега"));
+for (var i = 0; i < opts.length; i++) {
+var o = opts.at(i);
+var opt = mk("option", "", o.at(1));
+opt.value = o.at(0);
 sel.appendChild(opt);
-});
+}
 var iName = mk("input", "inp");
 iName.placeholder = "ФИО / Имя";
 var iDate = mk("input", "inp");
@@ -514,8 +507,8 @@ iTime.type = "time";
 var iCity = mk("input", "inp");
 iCity.placeholder = "Место рождения";
 var iPhone = mk("input", "inp");
-iPhone.placeholder = "Номер телефона (для приглашения и поиска)";
-var bSave = mk("button", "btn-gold", "Сохранить и включить Горизонт Событий");
+iPhone.placeholder = "Номер телефона";
+var bSave = mk("button", "btn-gold", "Сохранить");
 bSave.style.width = "100%";
 bSave.onclick = function () {
 if (!iName.value.trim()) return;
@@ -527,8 +520,7 @@ date: iDate.value,
 time: iTime.value,
 city: iCity.value.trim(),
 phone: iPhone.value.trim(),
-grp: sel.value,
-bookedBy: ""
+grp: sel.value
 });
 localStorage.setItem("gv_nodes", JSON.stringify(treeNodes));
 closeModal();
@@ -561,7 +553,7 @@ var iCity = mk("input", "inp");
 iCity.placeholder = "Место рождения";
 iCity.value = n.city;
 var iPhone = mk("input", "inp");
-iPhone.placeholder = "Номер телефона (бронь аккаунта)";
+iPhone.placeholder = "Номер телефона";
 iPhone.value = n.phone;
 var bSave = mk("button", "btn-gold", "Сохранить в Древо и Горизонт Событий");
 bSave.style.cssText = "width:100%;margin-bottom:8px";
@@ -572,24 +564,21 @@ n.time = iTime.value;
 n.city = iCity.value.trim();
 n.phone = iPhone.value.trim();
 localStorage.setItem("gv_nodes", JSON.stringify(treeNodes));
-if (n.date && daysTo(n.date) <= 40) {
-triggerAlarm("Напоминание: ДР (" + n.name + ") через " + daysTo(n.date) + " дн.!");
-}
 closeModal();
 renderTree();
 renderRadar();
 };
 var bInv = mk("a", "btn-green-rim", "📲 Отправить приглашение на телефон");
 bInv.style.cssText = "display:block;text-align:center;text-decoration:none;margin-bottom:8px";
-var inviteText = encodeURIComponent("Привет! Я добавил(а) тебя в наше Родовое Древо GolVert и забронировал(а) твой аккаунт. Зайди и заполни свою Карту Желаний: " + location.href);
+var inviteText = encodeURIComponent("Привет! Я добавил(а) тебя в наше Родовое Древо GolVert. Зайди и заполни свою Карту Желаний: " + location.href);
 bInv.href = "wa.me" + iPhone.value.replace(/\D/g, "") + "?text=" + inviteText;
 bInv.target = "_blank";
 var bAddSpouse = mk("button", "ctab", "+ Добавить Жену 2 / Мужа 2 и ветвь детей");
 bAddSpouse.style.width = "100%";
 bAddSpouse.onclick = function () {
 var num = treeNodes.filter(function (x) { return x.role.indexOf("Жена") !== -1 || x.role.indexOf("Муж") !== -1; }).length + 1;
-treeNodes.push({ id: "sp" + Date.now(), role: "Жена " + num + " / Муж " + num, name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" });
-treeNodes.push({ id: "ch" + Date.now(), role: "Дети (Брак " + num + ")", name: "", date: "", time: "", city: "", phone: "", grp: "clan", bookedBy: "" });
+treeNodes.push({ id: "sp" + Date.now(), role: "Жена " + num + " / Муж " + num, name: "", date: "", time: "", city: "", phone: "", grp: "clan" });
+treeNodes.push({ id: "ch" + Date.now(), role: "Дети (Брак " + num + ")", name: "", date: "", time: "", city: "", phone: "", grp: "clan" });
 localStorage.setItem("gv_nodes", JSON.stringify(treeNodes));
 closeModal();
 renderTree();
@@ -625,10 +614,10 @@ wrap.appendChild(bar);
 var nL = treeNodes.find(function (x) { return x.id === leftId; }) || { id: leftId, role: "Супруга", name: "" };
 var nR = treeNodes.find(function (x) { return x.id === rightId; }) || { id: rightId, role: "Супруг", name: "" };
 var pair = mk("div", "spouse-pair");
-var halfL = mk("div", "spouse-half", nL.role + ": " + (nL.name || "нажмите для заполнения"));
+var halfL = mk("div", "spouse-half", nL.role + ": " + (nL.name || "нажмите"));
 halfL.onclick = function () { editTreeNode(nL.id); };
 var div = mk("div", "spouse-divider");
-var halfR = mk("div", "spouse-half", nR.role + ": " + (nR.name || "нажмите для заполнения"));
+var halfR = mk("div", "spouse-half", nR.role + ": " + (nR.name || "нажмите"));
 halfR.onclick = function () { editTreeNode(nR.id); };
 pair.appendChild(halfL);
 pair.appendChild(div);
@@ -639,35 +628,33 @@ return wrap;
 function renderTree() {
 var canvas = document.getElementById("tree-canvas");
 canvas.textContent = "";
-// Схема строится снизу вверх (column-reverse): первыми добавляем нижние корни
 canvas.appendChild(renderSpousePair("1. Прадеды (Корни Рода)", "p2", "p1", false));
 canvas.appendChild(renderSpousePair("2. Деды и Бабушки", "g2", "g1", extendedTree));
 canvas.appendChild(renderSpousePair("3. Отец и Мать", "f2", "f1", false));
 canvas.appendChild(renderSpousePair("4. Я и Супруга / Супруг", "sp1", "me", false));
-// Дополнительные браки (Жена 2 / Муж 2) и их дети
 for (var i = 0; i < treeNodes.length; i++) {
 (function (nd) {
 if (nd.id !== "sp1" && nd.id !== "ch1" && (nd.role.indexOf("Жена") !== -1 || nd.role.indexOf("Дети (Брак") !== -1)) {
-var row = mk("div", "single-node", nd.role + ": " + (nd.name || "нажмите для заполнения"));
+var row = mk("div", "single-node", nd.role + ": " + (nd.name || "нажмите"));
 row.onclick = function () { editTreeNode(nd.id); };
 canvas.appendChild(row);
 }
-})(treeNodes[i]);
+})(treeNodes.at(i));
 }
-// Братья, сёстры, дети и внуки (Крона)
-["sib1", "ch1", "gc1"].forEach(function (id) {
-var nd = treeNodes.find(function (x) { return x.id === id; });
+var extraIds = new Array("sib1", "ch1", "gc1");
+for (var j = 0; j < extraIds.length; j++) {
+var nd = treeNodes.find(function (x) { return x.id === extraIds.at(j); });
 if (nd) {
-var row = mk("div", "single-node", nd.role + ": " + (nd.name || "нажмите для заполнения"));
+var row = mk("div", "single-node", nd.role + ": " + (nd.name || "нажмите"));
 row.onclick = function () { editTreeNode(nd.id); };
 canvas.appendChild(row);
 }
-});
+}
 }
 function setChatRoom(room, btn) {
 activeChatRoom = room;
 var tabs = document.querySelectorAll("#tab-chat .ctab");
-for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+for (var i = 0; i < tabs.length; i++) tabs.item(i).classList.remove("active");
 if (btn) btn.classList.add("active");
 var names = { general: "ОБЩИЙ ЧАТ СООБЩЕСТВА", clan: "РОДОВОЙ ЧАТ КЛАНА", friends: "ЧАТ ДРУЗЕЙ", colleagues: "ЧАТ КОЛЛЕГ", secret: "🔒 СЕКРЕТНЫЙ ЧАТ БЕЗ ИМЕНИННИКА" };
 document.getElementById("room-name").textContent = names[room] || room;
@@ -676,14 +663,14 @@ renderChat();
 function createSecretChat() {
 var w = prompt("Кого заблокировать в Секретном чате навсегда (имя именинника)?");
 if (w && w.trim()) {
-chatRooms.secret.unshift({ who: "Система GolVert 🔒", ava: "icon.png.jpg", txt: "Именинник «" + w.trim() + "» заблокирован в этом чате навсегда!" });
+chatRooms.secret.unshift({ who: "Система GolVert 🔒", ava: "icon.png.jpg", txt: "Именинник «" + w.trim() + "» заблокирован навсегда!" });
 setChatRoom("secret", null);
 }
 }
 function renderChat() {
 var box = document.getElementById("chat-contacts");
 box.textContent = "";
-var list = chatRooms[activeChatRoom] || [];
+var list = chatRooms[activeChatRoom] || new Array();
 if (list.length === 0) {
 var emp = mk("p", "", "В этом канале пока нет сообщений. Напишите первым!");
 emp.style.cssText = "font-size:12px;color:var(--mut);text-align:center;padding:10px";
@@ -691,7 +678,7 @@ box.appendChild(emp);
 return;
 }
 for (var i = 0; i < list.length; i++) {
-var m = list[i];
+var m = list.at(i);
 var row = mk("div", "msg-row");
 var img = mk("img", "msg-ava");
 img.src = m.ava || "icon.png.jpg";
@@ -727,7 +714,7 @@ box.appendChild(emp);
 return;
 }
 for (var i = 0; i < newsFeed.length; i++) {
-var n = newsFeed[i];
+var n = newsFeed.at(i);
 var card = mk("div", "card");
 var h = mk("h3", "", n.title);
 h.style.cssText = "color:var(--light);font-size:15px;margin-bottom:4px";
@@ -746,8 +733,8 @@ box.appendChild(card);
 }
 }
 function uploadVideoFile(inp) {
-if (inp.files && inp.files[0]) {
-var url = URL.createObjectURL(inp.files[0]);
+if (inp.files && inp.files.item(0)) {
+var url = URL.createObjectURL(inp.files.item(0));
 var caption = prompt("Подпись к вашему видео-отзыву:", "Мне подарили мечту! Благодарю свой Род!");
 newsFeed.unshift({ title: "🎥 ВИДЕО ОТЗЫВ: «МНЕ ПОДАРИЛИ МЕЧТУ!»", txt: caption || "Счастливый момент!", videoUrl: url });
 renderNews();
@@ -771,11 +758,11 @@ sm.style.color = "var(--gold)";
 left.appendChild(sm);
 var bMerge = mk("button", "btn-green-rim", "Это я (Слить род)");
 bMerge.style.cssText = "font-size:11px;padding:6px 9px";
-bMerge.onclick = function () { alert("✅ Запрос на синхронизацию и слияние с ветвью «" + p.name + "» отправлен!"); };
+bMerge.onclick = function () { alert("✅ Запрос на синхронизацию с ветвью «" + p.name + "» отправлен!"); };
 card.appendChild(left);
 card.appendChild(bMerge);
 box.appendChild(card);
-})(treeNodes[i]);
+})(treeNodes.at(i));
 }
 }
 function openSpirit() {
@@ -788,7 +775,7 @@ img.onerror = function () { this.src = "icon.png.jpg"; };
 img.style.cssText = "width:96px;height:96px;border-radius:50%;margin:0 auto 8px;display:block;object-fit:cover";
 var h = mk("h3", "", "🕯 Дух GolVert’a — Хранитель и Наставник");
 h.style.color = "var(--light)";
-var ans = mk("p", "", "Свеча горит! Задай любой вопрос о том, как пользоваться GolVert: про Destream, Статус Мага, Тайную карту, Горизонт Событий, Древо Рода, приглашения близким или Секретный чат.");
+var ans = mk("p", "", "Свеча горит! Задай любой вопрос о том, как пользоваться GolVert: про Destream, Статус Мага, Тайную карту, Горизонт Событий, Древо Рода или Секретный чат.");
 ans.style.cssText = "font-size:13px;color:var(--mut);margin:8px 0 12px;line-height:1.45";
 var inp = mk("input", "inp");
 inp.placeholder = "Напишите ваш вопрос Духу GolVert’a...";
