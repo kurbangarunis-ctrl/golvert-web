@@ -376,16 +376,18 @@ box.appendChild(aPay);
 box.appendChild(bBook);
 }
 function renderMage() {
-var b = document.getElementById("mage-badge");
-b.className = "lvl-pillar " + (mageLvl >= 10 ? "lvl-10" : "lvl-" + mageLvl);
-b.textContent = mageLvl >= 10 ? mageLvl + " ВЫСШ" : String(mageLvl);
-var btn = document.getElementById("btn-mage");
-if (pendingFulfillers.length > 0) btn.classList.add("notify");
-else btn.classList.remove("notify");
+  var lvl = Number(mageLvl) || 0;
+  if (lvl < 0) lvl = 0;
+  var b = document.getElementById("mage-badge");
+  b.className = "lvl-pillar " + (lvl >= 10 ? "lvl-10" : "lvl-" + lvl);
+  b.textContent = lvl >= 10 ? lvl + " ВЫСШ" : String(lvl);
+  var btn = document.getElementById("btn-mage");
+  if (pendingFulfillers.length > 0) btn.classList.add("notify");
+  else btn.classList.remove("notify");
 }
 function openMageConfirm() {
 if (pendingFulfillers.length === 0) {
-alert("✨ Уровень Мага равен 0. Повышение происходит только после того, как другой пользователь исполнит желание и вы подтвердите получение подарка или доната.");
+  alert("✨ Уровень Мага равен " + (Number(mageLvl) || 0) + ". Повышение происходит только после того, как другой пользователь исполнит желание и вы подтвердите получение подарка или доната.");
 return;
 }
 var box = openModalBox();
