@@ -813,3 +813,21 @@ renderTree();
 renderChat();
 renderNews();
 renderSearch();
+// === АВТОМАТИЧЕСКАЯ ОТПРАВКА ПО КЛАВИШЕ ENTER ===
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Enter') return;
+  var el = e.target;
+  if (!el || (el.tagName !== 'INPUT' && el.tagName !== 'TEXTAREA')) return;
+  // В многострочном поле (<textarea>) Shift+Enter переносит строку, Enter отправляет.
+  if (el.tagName === 'TEXTAREA' && e.shiftKey) return;
+  // Ищем ближайший контейнер (модалку, форму, строку чата/ввода)
+  var box = el.closest('.modal-content, .chat-input-row, .wish-form, form, .card, .input-group') || el.parentElement;
+  if (!box) return;
+  // Ищем кнопку действия, пропуская кнопки закрытия (× / ✕)
+  var btn = box.querySelector('button[type="submit"], button.btn-primary, button.send-btn') || Array.from(box.querySelectorAll('button')).find(function (b) { return !b.classList.contains('close') && b.textContent.trim() !== '×' && b.textContent.trim() !== '✕'; });
+  if (btn && !btn.disabled) {
+    e.preventDefault();
+    btn.click();
+  }
+});
+
