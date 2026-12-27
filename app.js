@@ -1,6 +1,8 @@
 var BOOSTY_URL = "https://boosty.to" + "/gv.golvert/posts/d272d2a8-23c6-4066-88f2-c3718b7e338e";
 var GUMROAD_URL = "https://golvert." + "https://gumroad.com";
-
+var SUPABASE_URL = "https://khkizlitubgewkwnzbx.supabase.co";
+var SUPABASE_ANON_KEY = "sb_publishable_qq6M0WTp1DMXOCQkFoUDlQ_w_w9iRKd";
+var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 var LANGS = new Array(
   { c: "RU", n: "Русский", l1: "Все Дни Рождения здесь!", l2: "Больше не нужно гадать, что подарить", l3: "Магия желаний", l4: "Исполни мечту!!!", b: "НАЧАТЬ" },
   { c: "KZ", n: "Қазақша", l1: "Барлық Туған Күндер осында!", l2: "Не сыйлаймын деп бас қатырмаңыз", l3: "Тілектер сиқыры", l4: "Арманды орында!!!", b: "БАСТАУ" },
