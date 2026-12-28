@@ -1,5 +1,5 @@
 var BOOSTY_URL = "https://boosty.to" + "/gv.golvert/posts/d272d2a8-23c6-4066-88f2-c3718b7e338e";
-var GUMROAD_URL = "https://golvert." + "https://gumroad.com";
+var GUMROAD_URL = "https://golvert.gumroad.com";
 var SUPABASE_URL = "https://khkizlitubgewkwnzbx.supabase.co";
 var SUPABASE_ANON_KEY = "sb_publishable_qq6M0WTp1DMXOCQkFoUDlQ_w_w9iRKd";
 var sb = (window.supabase && window.supabase.createClient) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
@@ -413,25 +413,67 @@ box.appendChild(row);
 })(i, pendingFulfillers.at(i));
 }
 }
-function saveAccount() {
-var dLink = document.getElementById("reg-destream").value.trim();
-if (dLink.indexOf("http") === 0) {
-var btn = document.getElementById("destream-btn");
-btn.href = dLink;
-btn.textContent = "Донат ↗";
-}
-var me = treeNodes.find(function (n) { return n.id === "me"; });
-if (me) {
-var full = (document.getElementById("reg-fam").value.trim() + " " + document.getElementById("reg-nam").value.trim()).trim();
-if (full) me.name = full;
-me.date = document.getElementById("reg-date").value;
-me.time = document.getElementById("reg-time").value;
-me.city = document.getElementById("reg-city").value.trim();
-localStorage.setItem("gv_nodes", JSON.stringify(treeNodes));
-renderTree();
-renderRadar();
-}
-alert("✅ Аккаунт сохранён и синхронизирован с Древом Рода!");
+async function saveAccount() {
+  var fam = document.getElementById("reg-fam").value.trim();
+  var nam = document.getElementById("reg-nam").value.trim();
+  var patEl = document.getElementById("reg-pat") || document.getElementById("reg-otch");
+  var pat = patEl ? patEl.value.trim() : "";
+  var date = document.getElementById("reg-date").value;
+  var time = document.getElementById("reg-time").value;
+  var city = document.getElementById("reg-city").value.trim();
+  var chinEl = document.getElementById("reg-chin");
+  var chin = chinEl ? chinEl.value.trim() : "";
+  var phoneEl = document.getElementById("reg-phone");
+  var phone = phoneEl ? phoneEl.value.trim() : "";
+  var dLink = document.getElementById("reg-destream").value.trim();
+
+  if (dLink.indexOf("http") === 0) {
+    var btn = document.getElementById("destream-btn");
+    if (btn) {
+      btn.href = dLink;
+      btn.textContent = "Донат ↗";
+    }
+  }
+
+  var me = treeNodes.find(function (n) { return n.id === "me"; });
+  if (me) {
+    var full = (fam + " " + nam).trim();
+    if (full) me.name = full;
+    me.date = date;
+    me.time = time;
+    me.city = city;
+    if (phone) me.phone = phone;
+    localStorage.setItem("gv_nodes", JSON.stringify(treeNodes));
+    renderTree();
+    renderRadar();
+  }
+
+  if (sb) {
+    try {
+      var sess = await sb.auth.getUser();
+      var uid = sess && sess.data && sess.data.user ? sess.data.user.id : null;
+      if (uid) {
+        await sb.from("profiles").upsert({
+          id: uid,
+          last_name: fam,
+          first_name: nam,
+          middle_name: pat,
+          birth_date: date,
+          birth_time: time,
+          birth_place: city,
+          rank_chin: chin,
+          phone: phone || null,
+          destream_url: dLink,
+          mage_lvl: Number(mageLvl) || 0,
+          updated_at: new Date().toISOString()
+        });
+      }
+    } catch (e) {
+      console.warn("Supabase save warning:", e);
+    }
+  }
+
+  alert("✅ Аккаунт сохранён и синхронизирован с Древом Рода!");
 }
 function sendDirectMsg() {
 switchTab("chat");
@@ -575,7 +617,11 @@ renderRadar();
 var bInv = mk("a", "btn-green-rim", "📲 Отправить приглашение на телефон");
 bInv.style.cssText = "display:block;text-align:center;text-decoration:none;margin-bottom:8px";
 var inviteText = encodeURIComponent("Привет! Я добавил(а) тебя в наше Родовое Древо GolVert. Зайди и заполни свою Карту Желаний: " + location.href);
-bInv.href = "wa.me" + iPhone.value.replace(/\D/g, "") + "?text=" + inviteText;
+bInv.href = "https://wa.me/" + iPhone.value.replace(/\D/g, "") + "?text=" + inviteText;
+bInv.onclick = function () {
+  var ph = iPhone.value.replace(/\D/g, "");
+  bInv.href = "https://wa.me/" + ph + "?text=" + inviteText;
+};
 bInv.target = "_blank";
 var bAddSpouse = mk("button", "ctab", "+ Добавить Жену 2 / Мужа 2 и ветвь детей");
 bAddSpouse.style.width = "100%";
