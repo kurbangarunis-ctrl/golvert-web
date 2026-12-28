@@ -452,8 +452,8 @@ async function saveAccount() {
     try {
       var sess = await sb.auth.getUser();
       var uid = sess && sess.data && sess.data.user ? sess.data.user.id : null;
-      if (uid) {
-        await sb.from("profiles").upsert({
+      if (!uid) {openAuthModal();return;
+      }      await sb.from("profiles").upsert({
           id: uid,
           last_name: fam,
           first_name: nam,
@@ -474,6 +474,52 @@ async function saveAccount() {
   }
 
   alert("✅ Аккаунт сохранён и синхронизирован с Древом Рода!");
+function openAuthModal() {
+  var box = openModalBox();
+  box.style.textAlign = "center";
+  var h = mk("h3", "", "🔐 Вход или регистрация GolVert");
+  h.style.cssText = "color:var(--light);margin-bottom:8px";
+  var p = mk("p", "", "Войдите или создайте аккаунт, чтобы профиль и Древо Рода сохранялись в облаке Supabase.");
+  p.style.cssText = "font-size:12px;color:var(--mut);margin-bottom:10px";
+
+  var iEmail = mk("input", "inp");
+  iEmail.type = "email";
+  iEmail.placeholder = "Email";
+
+  var iPass = mk("input", "inp");
+  iPass.type = "password";
+  iPass.placeholder = "Пароль (мин. 6 символов)";
+
+  var status = mk("div", "", "");
+  status.style.cssText = "font-size:12px;color:var(--gold);margin:8px 0;min-height:16px";
+
+  var bLogin = mk("button", "btn-gold", "Войти");
+  bLogin.style.cssText = "width:100%;margin-bottom:8px";
+  bLogin.onclick = async function () {
+    if (!sb) { status.textContent = "Supabase не инициализирован"; return; }
+    var res = await sb.auth.signInWithPassword({ email: iEmail.value.trim(), password: iPass.value });
+    if (res.error) { status.textContent = "❌ " + res.error.message; return; }
+    status.textContent = "✅ Вход выполнен";
+    closeModal();
+    saveAccount();
+  };
+
+  var bReg = mk("button", "btn-green-rim", "Зарегистрироваться");
+  bReg.style.width = "100%";
+  bReg.onclick = async function () {
+    if (!sb) { status.textContent = "Supabase не инициализирован"; return; }
+    var res = await sb.auth.signUp({ email: iEmail.value.trim(), password: iPass.value });
+    if (res.error) { status.textContent = "❌ " + res.error.message; return; }
+    status.textContent = "✅ Аккаунт создан! Проверьте почту (если включено подтверждение) или войдите.";
+  };
+
+  box.appendChild(h);
+  box.appendChild(p);
+  box.appendChild(iEmail);
+  box.appendChild(iPass);
+  box.appendChild(status);
+  box.appendChild(bLogin);
+  box.appendChild(bReg);
 }
 function sendDirectMsg() {
 switchTab("chat");
