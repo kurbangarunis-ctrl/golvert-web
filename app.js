@@ -452,27 +452,29 @@ async function saveAccount() {
     try {
       var sess = await sb.auth.getUser();
       var uid = sess && sess.data && sess.data.user ? sess.data.user.id : null;
-      if (!uid) {openAuthModal();return;
-      }      await sb.from("profiles").upsert({
-          id: uid,
-          last_name: fam,
-          first_name: nam,
-          middle_name: pat,
-          birth_date: date,
-          birth_time: time,
-          birth_place: city,
-          rank_chin: chin,
-          phone: phone || null,
-          destream_url: dLink,
-          mage_lvl: Number(mageLvl) || 0,
-          updated_at: new Date().toISOString()
-        });
+      if (!uid) {
+        openAuthModal();
+        return;
       }
+      await sb.from("profiles").upsert({
+        id: uid,
+        last_name: fam,
+        first_name: nam,
+        middle_name: pat,
+        birth_date: date,
+        birth_time: time,
+        birth_place: city,
+        rank_chin: chin,
+        phone: phone || null,
+        destream_url: dLink,
+        mage_lvl: Number(mageLvl) || 0,
+        updated_at: new Date().toISOString()
+      });
     } catch (e) {
       console.warn("Supabase save warning:", e);
     }
   }
-
+  }
   alert("✅ Аккаунт сохранён и синхронизирован с Древом Рода!");
 function openAuthModal() {
   var box = openModalBox();
